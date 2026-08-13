@@ -1,0 +1,93 @@
+---
+import Layout from '../layouts/Layout.astro';
+import '../styles/global.css';
+---
+
+<Layout>
+	<header class="topbar">
+		<div class="container topbar-inner">
+			<a class="brand" href="#/dashboard" aria-label="Attenprox — home">
+				<span class="brand-logo" aria-hidden="true">
+					<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+						<path d="M12 4l7 16M12 4 5 20M8 13.5h8" />
+					</svg>
+				</span>
+				<span class="brand-name">Atten<span>prox</span></span>
+			</a>
+			<nav class="topnav" aria-label="Primary">
+				<a class="topnav-link" data-nav="dashboard" href="#/dashboard">
+					<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+					Dashboard
+				</a>
+			<a class="topnav-link" data-nav="subjects" href="#/subjects">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+				Subjects
+			</a>
+			<a class="topnav-link" data-nav="calendar" href="#/calendar">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+				Calendar
+			</a>
+			<a class="topnav-link" data-nav="history" href="#/history">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+				History
+			</a>
+			<button class="topnav-link" type="button" data-action="add">
+					<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+					Add Subject
+				</button>
+				<a class="topnav-link" data-nav="settings" href="#/settings">
+					<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.4"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="18" r="2.4"/></svg>
+					Settings
+				</a>
+			</nav>
+			<div class="topbar-actions">
+				<button id="theme-toggle" class="icon-btn" type="button" data-action="toggle-theme" aria-label="Toggle dark mode"></button>
+			</div>
+		</div>
+	</header>
+
+	<nav class="bottomnav" aria-label="Primary">
+		<div class="bottomnav-inner">
+			<a class="bottomnav-btn" data-nav="dashboard" href="#/dashboard">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+				Dashboard
+			</a>
+			<a class="bottomnav-btn" data-nav="subjects" href="#/subjects">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg>
+				Subjects
+			</a>
+			<a class="bottomnav-btn" data-nav="calendar" href="#/calendar">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+				Calendar
+			</a>
+			<button class="bottomnav-btn bottomnav-add" type="button" data-action="add" aria-label="Add subject">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+				Add
+			</button>
+			<a class="bottomnav-btn" data-nav="history" href="#/history">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+				History
+			</a>
+			<a class="bottomnav-btn" data-nav="settings" href="#/settings">
+				<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><line x1="4" y1="6" x2="20" y2="6"/><circle cx="9" cy="6" r="2.4"/><line x1="4" y1="12" x2="20" y2="12"/><circle cx="15" cy="12" r="2.4"/><line x1="4" y1="18" x2="20" y2="18"/><circle cx="9" cy="18" r="2.4"/></svg>
+				Settings
+			</a>
+		</div>
+	</nav>
+
+	<main id="main" class="main container"></main>
+
+	<div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+
+	<footer class="app-footer">
+		<div class="container">
+			<span>Made for students, by students. Your attendance data stays in your browser.</span>
+			<span>© 2026 Attenprox — Made by Sonu KR YDV.</span>
+		</div>
+	</footer>
+</Layout>
+
+<script>
+	import { init } from '../app.js';
+	init();
+</script>
