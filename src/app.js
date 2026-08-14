@@ -469,7 +469,15 @@ function renderCalendar() {
 	for (let i = 0; i < firstWeekday; i++) cells += '<div class="cal-cell cal-cell-empty"></div>';
 	for (let d = 1; d <= daysInMonth; d++) {
 		const key = `${monthKey}-${pad(d)}`;
-		const counts = dayCounts(records[key]);
+		const counts = Object.values(records[key] || {}).reduce(
+			(acc, entry) => {
+				const c = dayCounts(entry);
+				acc.present += c.present;
+				acc.absent += c.absent;
+				return acc;
+			},
+			{ present: 0, absent: 0 },
+		);
 		const cls = [
 			'cal-cell',
 			key === todayKey ? 'is-today' : '',
@@ -481,7 +489,7 @@ function renderCalendar() {
 		cells += `
 <button class="${cls}" type="button" data-action="cal-select" data-date="${key}" aria-label="${fmtDateLong(key)}">
 	<span class="cal-num">${d}</span>
-	${counts.total > 0 ? `<span class="cal-counts"><span class="cal-c cal-c-p">${counts.present}</span><span class="cal-c cal-c-a">${counts.absent}</span></span>` : ''}
+	${counts.present > 0 || counts.absent > 0 ? `<span class="cal-counts">${counts.present > 0 ? '<i class="cal-dot p"></i>' : ''}${counts.absent > 0 ? '<i class="cal-dot a"></i>' : ''}</span>` : ''}
 </button>`;
 	}
 
